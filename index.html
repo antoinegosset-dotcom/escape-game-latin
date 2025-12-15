@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evasio Romana - Les Huit Portes du Salut</title>
+    <style>
+        /* FONT CALIBRI */
+        body {
+            font-family: Calibri, Candara, Segoe, "Segoe UI", Optima, Arial, sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            /* Arrière-plan simple et neutre, changeant de couleur pour simuler les portes */
+            background-color: #fce4ad; /* Base: couleur sable antique */
+            transition: background-color 1.5s ease-in-out;
+        }
+
+        /* Conteneur principal */
+        .game-container {
+            background-color: #ffffff; 
+            border: 10px solid #a00; /* Bordure rouge romaine */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+        }
+        
+        /* Couleurs de fond pour simuler les différentes portes */
+        .door-2 { background-color: #c9af7e; }
+        .door-3 { background-color: #a0522d; }
+        .door-4 { background-color: #8b4513; }
+        .door-5 { background-color: #b0c4de; }
+        .door-6 { background-color: #ddd; }
+        .door-7 { background-color: #eee; }
+        .door-8 { background-color: #bfa38e; }
+        .victory-bg { background-color: #ffd700; } /* Or */
+
+        h1, h2 {
+            text-align: center;
+            color: #a00;
+        }
+
+        .enigme {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed #aaa;
+            transition: opacity 0.5s;
+        }
+        .question {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-style: italic;
+            text-align: center;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: calc(100% - 22px);
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #a00;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover:not(:disabled) {
+            background-color: #c00;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Serrure Visualisation */
+        .lock-status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .lock-icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+        .locked {
+            color: #d9534f; /* Rouge */
+        }
+        .unlocked {
+            color: #5cb85c; /* Vert */
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container" class="game-container">
+    <h1>🏛️ EVASIO ROMANA: Les Huit Portes du Salut 🏛️</h1>
+    <p>Le tyran Tarquin vous a jeté aux oubliettes. Chaque énigme grammaticale est une serrure à déverrouiller pour passer à la porte suivante et retrouver la République !</p>
+
+    <div id="enigme-1" class="enigme">
+        <h2>Énigme I : Ablatif Absolu (Porte I)</h2>
+        <p>Traduisez l'ablatif absolu. La réponse est la lettre qui commence la traduction du verbe (CAPTO) de cet ablatif absolu.</p>
+        
+        <p class="question">**GLADIO CAPTO, AVLVS CVM HOSTIBVS ABIT.**</p>
+
+        <input type="text" id="reponse-1" placeholder="Entrez la lettre-clé (minuscule)">
+        <button onclick="verifierReponse(1)">Vérifier et Déverrouiller</button>
+        <div id="feedback-1" class="feedback"></div>
+        <div class="lock-status" id="lock-1"><span class="lock-icon locked">🔒</span> Serrure Verrouillée</div>
+    </div>
+
+    <div id="enigme-2" class="enigme" style="display:none;">
+        <h2>Énigme II : Participe Présent Actif (Porte II)</h2>
+        <p>Complétez la phrase en formant le Participe Présent Actif. La réponse est la voyelle manquante dans la forme verbale.</p>
+        
+        <p class="question">**PVELLA (MON_NTE) AMOR EST.**</p>
+
+        <input type="text" id="reponse-2" placeholder="Entrez la voyelle-clé (minuscule)">
+        <button onclick="verifierReponse(2)">Vérifier et Déverrouiller</button>
+        <div id="feedback-2" class="feedback"></div>
+        <div class="lock-status" id="lock-2"><span class="lock-icon locked">🔒</span> Serrure Verrouillée</div>
+    </div>
+
+    <div id="enigme-3" class="enigme" style="display:none;">
+        <h2>Énigme III : Subjonctif Plus-que-Parfait (Porte III)</h2>
+        <p>Conjuguez le verbe *abire* à la 3e personne du singulier du subjonctif plus-que-parfait. La réponse est cette forme verbale complète.</p>
+
+        <p class="question">**CVM ROMANVS _, SIC AD AMOREM ABIIT).**</p>
+
+        <input type="text" id="reponse-3" placeholder="Entrez la forme verbale (minuscule)">
+        <button onclick="verifierReponse(3)">Vérifier et Déverrouiller</button>
+        <div id="feedback-3" class="feedback"></div>
+        <div class="lock-status" id="lock-3"><span class="lock-icon locked">🔒</span> Serrure Verrouillée</div>
+    </div>
+
+    <div id="enigme-4" class="enigme" style="display:none;">
+        <h2>Énigme IV : Participe Parfait Passif (Porte IV)</h2>
+        <p>Conjuguez le verbe au participe parfait passif à l'accusatif singulier neutre et complétez la dernière lettre manquante. La réponse est cette dernière lettre.</p>
+
+        <p class="question">**VERBV_ LECTV_ AVDIRE VOLO.**</p>
+
+        <input type="text" id="reponse-4" placeholder="Entrez la lettre-clé (minuscule)">
+        <button onclick="verifierReponse(4)">Vérifier et Déverrouiller</button>
+        <div id="feedback-4" class="feedback"></div>
+        <div class="lock-status" id="lock-4"><span class="lock-icon locked">🔒</span> Serrure Verrouillée</div>
+    </div>
+
+    <div id="enigme-5" class="enigme" style="display:none;">
+        <h2>Énigme V : Subjonctif Plus-que-Parfait Actif (Porte V)</h2>
+        <p>Conjuguez le verbe à la 3e personne du singulier du subjonctif plus-que-parfait actif. La réponse est cette forme verbale.</p>
+
+        <p class="question">**CVM MILES SE PRO HOSTIBVS _ (GERERE), EOS VICIT**</p>
+
+        <input type="text" id="reponse-5" placeholder="Entrez la forme verbale (minuscule)">
+        <button onclick="verifierReponse(5)">Vérifier et Déverrouiller</button>
+        <div id="feedback-5" class="feedback"></div>
+        <div class="lock-status" id="lock-5"><span class="lock-icon locked">🔒</span> Serrure Verrouillée</div>
+    </div>
+    
+    <div id="enigme-6" class="enigme" style="display:none;">
+        <h2>Énigme VI : Cum + Subjonctif (Porte VI)</h2>
+        <p>Quelle est la traduction de **CUM AMAREM** (dans le sens temporel)? La réponse est la traduction complète.</p>
+        <p class="question">**CUM AMAREM, FELIX ERAM.**</p>
+
+        <input type="text" id="reponse-6" placeholder="Entrez la traduction (minuscule, sans apostrophe ni accent)">
+        <button onclick="verifierReponse(6)">Vérifier et Déverrouiller</button>
+        <div id="feedback-6" class="feedback"></div>
+        <div class="lock-status" id="lock-6"><span class="lock-icon locked">🔒</span> Serrure Verrouillée</div>
+    </div>
+
+    <div id="enigme-7" class="enigme" style="display:none;">
+        <h2>Énigme VII : Ablatif Absolu et Rapport de Temps (Porte VII)</h2>
+        <p>Quel est le rapport de temps entre la P2 et la P1 ? (Répondez par "Simultanéité" ou "Antériorité" - peu importe la casse, pas d'accent)</p>
+        <p class="question">**CANE FELICI, FELIX MAGISTER SUUS EST.**</p>
+
+        <input type="text" id="reponse-7" placeholder="Entrez le mot-clé (minuscule)">
+        <button onclick="verifierReponse(7)">Vérifier et Déverrouiller</button>
+        <div id="feedback-7" class="feedback"></div>
+        <div class="lock-status" id="lock-7"><span class="lock-icon locked">🔒</span> Serrure Verrouillée</div>
+    </div>
+
+    <div id="enigme-8" class="enigme" style="display:none;">
+        <h2>Énigme VIII : Ablatif Absolu avec Esse (Porte VIII)</h2>
+        <p>Complétez la traduction littéraire du verbe auxiliaire implicite : Alors que le maître **_** heureux, je suis parti. La réponse est la forme conjuguée en français (en minuscules, sans accent).</p>
+        <p class="question">**MAGISTRO FELICE, ABII.**</p>
+
+        <input type="text" id="reponse-8" placeholder="Entrez la forme verbale (minuscule)">
+        <button onclick="verifierReponse(8)">Vérifier et Déverrouiller</button>
+        <div id="feedback-8" class="feedback"></div>
+        <div class="lock-status" id="lock-8"><span class="lock-icon locked">🔒</span> Serrure Verrouillée</div>
+    </div>
+    
+    <div id="fin-jeu" style="display:none; text-align: center; margin-top: 30px;">
+        <h2>🥳 VICTORIA! ROMA LIBERATA EST! 🥳</h2>
+        <p>Votre maîtrise de la grammaire latine vous a libéré des portes du tyran. Vous avez rejoint la République !</p>
+    </div>
+
+</div>
+
+<script>
+    const reponses = {
+        1: { cle: 'p', doorBg: '#c9af7e' }, 
+        2: { cle: 'e', doorBg: '#a0522d' }, 
+        3: { cle: ['abiisset', 'abiuisset'], doorBg: '#8b4513' }, 
+        4: { cle: 'm', doorBg: '#b0c4de' }, 
+        5: { cle: 'gessisset', doorBg: '#ddd' }, 
+        6: { cle: 'alors que jaimais', doorBg: '#eee' }, // Réponse multi-mot (sans apostrophe/accent pour la comparaison)
+        7: { cle: 'simultaneite', doorBg: '#bfa38e' }, 
+        8: { cle: 'etait', doorBg: '#d8c89c' }
+        // Les énigmes 9 et 10 ont été retirées
+    };
+    
+    // Définition de la dernière énigme
+    const derniereEnigme = 8;
+
+
+    function verifierReponse(numeroEnigme) {
+        const inputElement = document.getElementById(`reponse-${numeroEnigme}`);
+        const feedbackElement = document.getElementById(`feedback-${numeroEnigme}`);
+        const lockElement = document.getElementById(`lock-${numeroEnigme}`);
+        const enigmeElement = document.getElementById(`enigme-${numeroEnigme}`);
+        const cleAttendue = reponses[numeroEnigme].cle;
+        
+        // --- NORMALISATION DE L'ENTRÉE UTILISATEUR ---
+        // 1. Mise en minuscules et suppression des accents et apostrophes
+        let reponseUtilisateur = inputElement.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/'/g, ''); 
+        
+        // --- PRÉPARATION DE LA CLÉ ATTENDUE (Normalisation) ---
+        let cleAComparer;
+        if (Array.isArray(cleAttendue)) {
+            cleAComparer = cleAttendue.map(c => c.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/'/g, ''));
+        } else {
+            cleAComparer = cleAttendue.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/'/g, '');
+        }
+
+        // --- NORMALISATION FINALE POUR LA COMPARAISON (Gestion des espaces) ---
+        let inputNormalise;
+        let cleNormalisee;
+
+        // On vérifie si la clé contient un espace (pour distinguer 'p' de 'alors que jaimais')
+        const isMultiWord = Array.isArray(cleAComparer) ? cleAComparer[0].includes(' ') : cleAComparer.includes(' ');
+
+        if (isMultiWord) {
+            // Pour les phrases, on trim et on réduit les espaces multiples à un seul
+            inputNormalise = reponseUtilisateur.trim().replace(/\s+/g, ' ');
+            cleNormalisee = Array.isArray(cleAComparer) ? cleAComparer.map(c => c.trim().replace(/\s+/g, ' ')) : cleAComparer.trim().replace(/\s+/g, ' ');
+        } else {
+            // Pour les mots/caractères uniques (y compris 'p'), on retire tous les espaces
+            inputNormalise = reponseUtilisateur.replace(/\s/g, '');
+            cleNormalisee = Array.isArray(cleAComparer) ? cleAComparer.map(c => c.replace(/\s/g, '')) : cleAComparer.replace(/\s/g, '');
+        }
+
+        const boutonVerifier = enigmeElement.querySelector('button');
+        feedbackElement.style.display = 'block';
+
+        let estCorrect = false;
+
+        // Vérification
+        if (Array.isArray(cleNormalisee)) {
+            if (cleNormalisee.includes(inputNormalise)) {
+                estCorrect = true;
+            }
+        } else if (inputNormalise === cleNormalisee) {
+            estCorrect = true;
+        }
+
+        if (estCorrect) {
+            feedbackElement.className = 'feedback success';
+            feedbackElement.innerHTML = `**CORRECTUM EST !** La serrure est déverrouillée.`;
+            
+            lockElement.innerHTML = '<span class="lock-icon unlocked">🔓</span> Serrure Déverrouillée';
+            lockElement.querySelector('.lock-icon').classList.remove('locked');
+            lockElement.querySelector('.lock-icon').classList.add('unlocked');
+            
+            inputElement.disabled = true;
+
+            // Mise à jour du bouton pour la progression ou la fin du jeu
+            if (numeroEnigme < derniereEnigme) {
+                boutonVerifier.textContent = 'Passer à la Porte Suivante';
+                boutonVerifier.onclick = () => ouvrirLaPorte(numeroEnigme + 1);
+            } else {
+                boutonVerifier.textContent = 'Félicitations ! Rejoindre la République !';
+                boutonVerifier.onclick = () => ouvrirLaPorte(numeroEnigme + 1); // Déclenchera l'écran de fin
+            }
+            boutonVerifier.disabled = false;
+        } else {
+            feedbackElement.className = 'feedback error';
+            feedbackElement.innerHTML = '**INCORRECTUM.** Réessayez, citoyen. Votre liberté en dépend.';
+            boutonVerifier.disabled = false;
+        }
+    }
+
+    function ouvrirLaPorte(prochaineEnigme) {
+        const enigmeActuelle = prochaineEnigme - 1;
+        const body = document.body;
+        const container = document.getElementById('game-container');
+
+
+        document.getElementById(`enigme-${enigmeActuelle}`).style.display = 'none';
+
+        if (prochaineEnigme <= derniereEnigme) {
+            const data = reponses[prochaineEnigme];
+            if (data && data.doorBg) {
+                body.style.backgroundColor = data.doorBg;
+                // Retire toutes les classes 'door-X' et ajoute la classe correcte pour simuler le changement de porte
+                container.className = 'game-container'; 
+                container.classList.add(`door-${prochaineEnigme}`);
+            }
+            
+            const prochaineEnigmeElement = document.getElementById(`enigme-${prochaineEnigme}`);
+            prochaineEnigmeElement.style.display = 'block';
+
+        } else {
+            // Fin du jeu
+            body.style.backgroundColor = '#ffd700'; 
+            container.classList.add('victory-bg');
+            document.getElementById('fin-jeu').style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
